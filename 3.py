@@ -1,0 +1,18 @@
+import RPi.GPIO as GPIO
+import time
+
+GPIO.setmode(GPIO.BCM)
+
+led = 26
+state = 0
+GPIO.setup(led, GPIO.OUT)
+
+photo = 6
+
+GPIO.setup(photo, GPIO.IN)
+
+while True:
+    if not GPIO.input(photo):
+        state = not state
+        GPIO.output(led, state)
+        time.sleep(1)
